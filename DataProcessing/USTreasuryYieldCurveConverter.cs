@@ -47,10 +47,9 @@ namespace QuantConnect.DataProcessing
             var csv = new List<string>();
             var sortedFilteredData = new List<string>();
 
-            // data starts at 1990
-            for (int year = 1990; year <= DateTime.Now.Year; year++)
+            foreach (var archiveName in USTreasuryYieldCurveDownloader.GetArchiveNames(DateTime.Now.Year))
             {
-                var rawFile = new FileInfo(Path.Combine(_sourceDirectory.FullName, $"yieldcurverates_{year}.xml"));
+                var rawFile = new FileInfo(Path.Combine(_sourceDirectory.FullName, $"yieldcurverates_{archiveName}.xml"));
                 if (!rawFile.Exists)
                 {
                     throw new FileNotFoundException($"Failed to find yield curve rates file: {rawFile.FullName}");

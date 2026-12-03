@@ -39,6 +39,9 @@ namespace QuantConnect.DataProcessing
         /// <summary>Value of the dataset-name config key that selects this dataset</summary>
         public const string DatasetName = "auctions";
 
+        /// <summary>User agent of the processing's requests: home.treasury.gov answers requests without one with 404</summary>
+        public const string UserAgent = "QuantConnect-DataProcessing/1.0 (support@quantconnect.com)";
+
         /// <summary>
         /// File next to the benchmark files holding the last scheduled run whose rows the folder holds, New York
         /// time. A new result whose run had already passed was posted late and is stamped at the next run.
@@ -142,7 +145,7 @@ namespace QuantConnect.DataProcessing
                 // One client for every request of the run: a rebuild makes about 49 of them
                 _client = handler is null ? new HttpClient() : new HttpClient(handler);
                 _client.Timeout = TimeSpan.FromSeconds(60);
-                _client.DefaultRequestHeaders.UserAgent.ParseAdd("QuantConnect-DataProcessing/1.0 (support@quantconnect.com)");
+                _client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
             }
             _get = get ?? HttpGetAsync;
         }
